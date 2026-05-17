@@ -1,0 +1,279 @@
+/* ============================================================
+   rsvp-gate.css — Dark Luxe
+============================================================ */
+
+#rsvp-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-light);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Radial gold glow behind the card */
+#rsvp-gate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, rgba(212, 175, 106, 0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(212, 175, 106, 0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.gate-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 10L42 38 40 40 38 38 40 10Z M70 40L42 42 40 40 42 38 70 40Z M40 70L38 42 40 40 42 42 40 70Z M10 40L38 38 40 40 38 42 10 40Z' fill='%23d4af6a' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── Card ── */
+.gate-card {
+  position: relative;
+  background: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: clamp(36px, 6vw, 60px) clamp(28px, 5vw, 52px);
+  width: 100%;
+  max-width: 500px;
+  box-shadow:
+    0 0 0 1px rgba(212, 175, 106, 0.12),
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: cardEntrance 0.8s var(--ease-out) both;
+}
+
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Monogram ── */
+.gate-monogram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0 auto 20px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: rgba(212, 175, 106, 0.06);
+  color: var(--color-primary);
+  letter-spacing: -2px;
+}
+
+.gate-mono-amp {
+  font-size: 0.75em;
+  opacity: 0.6;
+}
+
+/* ── Header ── */
+.gate-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.gate-subtitle {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.45);
+  margin-bottom: 10px;
+}
+
+.gate-couple-names {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 400;
+  color: var(--color-dark);
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.gate-name-divider {
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold-gradient);
+  margin: 4px auto;
+  opacity: 0.6;
+}
+
+.gate-tagline {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+/* Gold divider */
+.gate-header::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: var(--gold-gradient);
+  margin: 20px auto 0;
+  opacity: 0.5;
+}
+
+/* ── Form Groups ── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+  opacity: 0.9;
+}
+
+.email-note {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(240, 236, 228, 0.35);
+  margin-top: 3px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(212, 175, 106, 0.2);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-dark);
+  font-size: max(16px, 0.9rem);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+}
+
+.form-group input::placeholder {
+  color: rgba(240, 236, 228, 0.25);
+}
+
+.form-group input:focus {
+  border-color: rgba(212, 175, 106, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.08);
+}
+
+.form-group input.is-invalid {
+  border-color: rgba(224, 112, 112, 0.5);
+}
+
+.field-error {
+  display: none;
+  font-size: 0.72rem;
+  color: #e07070;
+  margin-top: 5px;
+}
+
+.form-group.has-error .field-error { display: block; }
+
+/* ── Attendance Radio ── */
+.attendance-options {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 10px 16px;
+  border: 1px solid rgba(212, 175, 106, 0.2);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(240, 236, 228, 0.7);
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+  user-select: none;
+  flex: 1;
+  min-width: 90px;
+  min-height: 44px;
+  justify-content: center;
+  letter-spacing: 0.05em;
+}
+
+.radio-option:hover {
+  border-color: rgba(212, 175, 106, 0.4);
+  color: var(--color-dark);
+}
+
+.radio-option input[type="radio"] { display: none; }
+.radio-custom { display: none; }
+
+.radio-option:has(input:checked) {
+  border-color: var(--color-primary);
+  background: rgba(212, 175, 106, 0.1);
+  color: var(--color-primary);
+  box-shadow: 0 0 0 1px rgba(212, 175, 106, 0.3);
+}
+
+/* ── Submit Button ── */
+.rsvp-submit-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 15px 28px;
+  background: var(--gold-gradient);
+  color: #0f0e17;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  transition: opacity 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(212, 175, 106, 0.3);
+}
+
+.rsvp-submit-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212, 175, 106, 0.4);
+}
+
+.rsvp-submit-btn:active { transform: translateY(0); opacity: 0.8; }
+.rsvp-submit-btn.is-loading { opacity: 0.6; pointer-events: none; }
+
+.btn-arrow {
+  font-size: 1rem;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.rsvp-submit-btn:hover .btn-arrow { transform: translateX(4px); }

@@ -1,0 +1,137 @@
+/* ============================================================
+   footer.css — Dark Luxe
+============================================================ */
+
+.section-footer {
+  background: var(--color-secondary);
+  padding: var(--section-padding) var(--container-pad);
+  padding-bottom: max(var(--section-padding), calc(60px + env(safe-area-inset-bottom)));
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Gold corner accents */
+.section-footer::before,
+.section-footer::after {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(212, 175, 106, 0.1);
+  pointer-events: none;
+}
+
+.section-footer::before {
+  top: 24px;
+  left: 24px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.section-footer::after {
+  bottom: 24px;
+  right: 24px;
+  border-left: none;
+  border-top: none;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* ── Monogram ── */
+.footer-monogram {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  opacity: 0.5;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.footer-monogram span:nth-child(2) {
+  font-size: 0.75em;
+  opacity: 0.6;
+}
+
+/* ── Names ── */
+.footer-names {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  background: var(--gold-text-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-ampersand {
+  font-size: 0.5em;
+  -webkit-text-fill-color: rgba(212, 175, 106, 0.4);
+}
+
+.footer-date {
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(240, 236, 228, 0.35);
+  font-family: var(--font-body);
+  font-weight: 400;
+  margin-bottom: 28px;
+}
+
+.footer-date::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--gold-gradient);
+  margin: 24px auto 0;
+  opacity: 0.4;
+}
+
+.footer-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-style: italic;
+  color: rgba(240, 236, 228, 0.5);
+  margin-bottom: 14px;
+}
+
+.footer-hashtag {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--color-primary);
+  opacity: 0.6;
+  margin-bottom: 8px;
+}
+
+.footer-instagram {
+  font-size: 0.7rem;
+  color: rgba(240, 236, 228, 0.25);
+  letter-spacing: 0.1em;
+}
+
+.footer-instagram:empty { display: none; }
+
+@media (max-width: 480px) {
+  .section-footer::before,
+  .section-footer::after { display: none; }
+
+  .footer-names { font-size: clamp(2.2rem, 10vw, 3.2rem); gap: 8px; }
+}

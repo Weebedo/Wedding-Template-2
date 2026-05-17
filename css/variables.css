@@ -1,0 +1,41 @@
+/* ============================================================
+   variables.css — Dark Luxe theme defaults
+============================================================ */
+
+:root {
+  /* Palette — dark, champagne gold */
+  --color-primary:    #d4af6a;   /* champagne gold */
+  --color-secondary:  #1a1825;   /* deep indigo-black (card bg) */
+  --color-accent:     #9a7c4a;   /* muted bronze */
+  --color-dark:       #f0ece4;   /* warm white — body text */
+  --color-light:      #0f0e17;   /* near-black — page background */
+  --color-surface:    #1e1c2e;   /* slightly lighter dark for cards */
+  --color-border:     rgba(212, 175, 106, 0.18);
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body:    "Montserrat", system-ui, sans-serif;
+
+  /* Petal/sparkle color */
+  --petal-color: #d4af6a;
+
+  /* Spacing */
+  --section-padding: clamp(60px, 10vw, 120px);
+  --section-gap: clamp(40px, 6vw, 80px);
+  --container-max: 1100px;
+  --container-pad: clamp(20px, 5vw, 60px);
+
+  /* Border radius */
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --transition: 0.3s var(--ease-out);
+
+  /* Gold gradient — used throughout */
+  --gold-gradient: linear-gradient(135deg, #d4af6a 0%, #f0d080 50%, #b8903a 100%);
+  --gold-text-gradient: linear-gradient(90deg, #d4af6a, #f5d78e, #c9943f);
+}

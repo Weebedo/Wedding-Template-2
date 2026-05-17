@@ -1,0 +1,63 @@
+/* ============================================================
+   main.css — Dark Luxe template
+============================================================ */
+
+@import "variables.css";
+@import "reset.css";
+@import "petals.css";
+@import "rsvp-gate.css";
+@import "hero.css";
+@import "details.css";
+@import "story.css";
+@import "gallery.css";
+@import "video.css";
+@import "schedule.css";
+@import "map.css";
+@import "footer.css";
+@import "mobile.css"; /* must be last */
+
+/* ── Shared section styles ── */
+.section {
+  padding: var(--section-padding) var(--container-pad);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+/* Section title with gold underline */
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 400;
+  color: var(--color-dark);
+  text-align: center;
+  opacity: 0;
+  letter-spacing: 0.02em;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background: var(--gold-gradient);
+  margin: 14px auto 0;
+  opacity: 0.6;
+}
+
+/* Invitation wrapper */
+#invitation-wrapper {
+  transform-origin: center center;
+}
+
+/* ── Alternate section backgrounds ── */
+.section-details  { background: var(--color-secondary); }
+.section-story    { background: var(--color-light); }
+.section-gallery  { background: var(--color-secondary); }
+.section-video    { background: var(--color-light); }
+.section-schedule { background: var(--color-secondary); }
+.section-map      { background: var(--color-light); }
